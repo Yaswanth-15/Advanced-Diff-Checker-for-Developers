@@ -71,3 +71,12 @@ function showSummary(rows) {
   const removed = count("removed");
   $("summary").textContent = `${added} added, ${removed} removed`;
 }
+// Reset both inputs and the output.
+function clearAll() {
+  setText("original", "");
+  setText("changed", "");
+  compare();
+  $("summary").textContent = "";
+  $("original").focus();
+}
+$("clear").addEventListener("click", clearAll);
