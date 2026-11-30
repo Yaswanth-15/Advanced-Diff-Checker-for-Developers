@@ -46,6 +46,14 @@ function makeRow(row) {
   text.className = "text";
   text.textContent = row.text;
   el.append(SIGNS[row.type], text);
+  // Old and new line numbers go in front of the row.
+  const numbers = [row.left, row.right].map((value) => {
+    const cell = document.createElement("span");
+    cell.className = "num";
+    cell.textContent = value || "";
+    return cell;
+  });
+  el.prepend(...numbers);
   return el;
 }
 
