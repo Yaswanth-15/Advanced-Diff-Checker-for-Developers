@@ -1,0 +1,33 @@
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #1d2330;
+  --border: #ccd2dc;
+  --added: #d9f5df;
+  --removed: #fde0e0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+.inputs { display: flex; flex-wrap: wrap; gap: 16px; }
+.pane { flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; }
+textarea, #result {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 14px/1.5 monospace;
+}
+textarea { height: 220px; padding: 10px; resize: vertical; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+button { padding: 8px 14px; cursor: pointer; }
+#result { overflow: auto; max-height: 480px; }
+#result:empty { display: none; }
+.row { display: flex; gap: 10px; padding: 0 10px; white-space: pre; width: max-content; min-width: 100%; }
+.row.added { background: var(--added); }
+.row.removed { background: var(--removed); }

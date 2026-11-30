@@ -1,0 +1,57 @@
+const $ = (id) => document.getElementById(id);
+const SIGNS = { same: " ", added: "+", removed: "-" };
+
+function splitLines(text) {
+  return text === "" ? [] : text.split(/\r?\n/);
+}
+
+function setText(id, value) {
+  $(id).value = value;
+  $(id).dispatchEvent(new Event("input"));
+}
+
+function normalize(line) {
+  return line;
+}
+
+// Compare two lists of lines using the longest common subsequence.
+function diffLines(a, b) {
+  const x = a.map(normalize);
+  const y = b.map(normalize);
+  const table = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) {
+    for (let j = y.length - 1; j >= 0; j--) {
+      table[i][j] = x[i] === y[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
+    }
+  }
+  const rows = [];
+  let i = 0;
+  let j = 0;
+  while (i < x.length || j < y.length) {
+    if (i < x.length && j < y.length && x[i] === y[j]) {
+      rows.push({ type: "same", text: b[j], left: ++i, right: ++j });
+    } else if (i < x.length && (j === y.length || table[i + 1][j] >= table[i][j + 1])) {
+      rows.push({ type: "removed", text: a[i], left: ++i });
+    } else {
+      rows.push({ type: "added", text: b[j], right: ++j });
+    }
+  }
+  return rows;
+}
+
+function makeRow(row) {
+  const el = document.createElement("div");
+  el.className = "row " + row.type;
+  const text = document.createElement("span");
+  text.className = "text";
+  text.textContent = row.text;
+  el.append(SIGNS[row.type], text);
+  return el;
+}
+
+function compare() {
+  const rows = diffLines(splitLines($("original").value), splitLines($("changed").value));
+  $("result").replaceChildren(...rows.map(makeRow));
+}
+
+$("compare").addEventListener("click", compare);

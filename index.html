@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diff Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Diff Checker</h1>
+    <p>Paste two versions of a text or code file, then compare them.</p>
+    <section class="inputs">
+      <div class="pane">
+        <label for="original">Original</label>
+        <textarea id="original" spellcheck="false"></textarea>
+      </div>
+      <div class="pane">
+        <label for="changed">Changed</label>
+        <textarea id="changed" spellcheck="false"></textarea>
+      </div>
+    </section>
+    <div class="toolbar">
+      <button id="compare">Compare</button>
+    </div>
+    <div id="result"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
