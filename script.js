@@ -52,6 +52,14 @@ function makeRow(row) {
 function compare() {
   const rows = diffLines(splitLines($("original").value), splitLines($("changed").value));
   $("result").replaceChildren(...rows.map(makeRow));
+  showSummary(rows);
 }
 
 $("compare").addEventListener("click", compare);
+// Count each kind of change.
+function showSummary(rows) {
+  const count = (type) => rows.filter((row) => row.type === type).length;
+  const added = count("added");
+  const removed = count("removed");
+  $("summary").textContent = `${added} added, ${removed} removed`;
+}
